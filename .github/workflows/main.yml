@@ -42,7 +42,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/release/app-release.apk dist/ProjectRoads.apk
+          cp app/build/outputs/apk/release/*.apk dist/ProjectRoads.apk
           gh release delete latest --cleanup-tag -y || true
           gh release create latest dist/ProjectRoads.apk dist/game.html dist/version.json --title "Project Roads v${{ github.run_number }}" --notes "APK mais recente."
           
